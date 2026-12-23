@@ -1,0 +1,11 @@
+import { Download, Clock3, XCircle } from 'lucide-react'
+import { formatCurrency } from '../../utils/formatCurrency.js'
+import { formatDate } from '../../utils/formatDate.js'
+import StatusBadge from '../common/StatusBadge.jsx'
+
+const icons = { pending: Clock3, completed: Download, rejected: XCircle }
+
+export default function WithdrawalHistory({ items, filter, setFilter, onSelect }) {
+  const filtered = filter === 'all' ? items : items.filter((item) => item.status === filter)
+  return <section id="withdrawal-history" className="rounded-3xl border border-neutral-100 bg-white p-4 shadow-[0_4px_18px_rgba(0,87,255,0.06)]"><div className="mb-3"><h2 className="font-heading text-xl font-bold text-neutral-800">Withdrawal History</h2><p className="text-xs text-neutral-500">View all your withdrawal requests and their status.</p></div><div className="mb-3 flex gap-2 overflow-x-auto">{['all', 'pending', 'completed', 'rejected'].map((value) => <button type="button" key={value} onClick={() => setFilter(value)} className={`rounded-full px-3 py-1.5 text-xs font-semibold capitalize ${filter === value ? 'bg-primary-600 text-white' : 'bg-neutral-100 text-neutral-500'}`}>{value}</button>)}</div>{filtered.length === 0 ? <p className="rounded-2xl bg-neutral-50 p-6 text-center text-sm text-neutral-500">No withdrawals found.</p> : <div className="divide-y divide-neutral-100">{filtered.map((item) => { const Icon = icons[item.status] || Clock3; return <button type="button" key={item.id} onClick={() => onSelect(item)} className="flex w-full items-center gap-3 py-3 text-left"><span className={`grid h-10 w-10 shrink-0 place-items-center rounded-full ${item.status === 'completed' ? 'bg-success-50 text-success-600' : item.status === 'rejected' ? 'bg-error-50 text-error-600' : 'bg-warning-50 text-warning-600'}`}><Icon size={19} /></span><span className="min-w-0 flex-1"><span className="block truncate text-sm font-semibold capitalize text-neutral-800">Withdrawal {item.status}</span><span className="block text-[11px] text-neutral-500">{formatDate(item.requestedDate)}</span></span><span className="text-right"><span className="block font-heading text-sm font-bold text-primary-700">{formatCurrency(item.amount)}</span><StatusBadge status={item.status === 'completed' ? 'approved' : item.status} /></span></button> })}</div>}</section>
+}

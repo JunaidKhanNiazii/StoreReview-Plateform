@@ -1,0 +1,7 @@
+/* eslint-disable react/prop-types */
+import { Crown, Network, Users } from 'lucide-react'
+
+export default function TeamStats({ stats }) {
+  const cards = [{ label: 'Total Referrals', value: stats?.totalReferrals ?? 0, caption: 'People joined under you', icon: Users, tone: 'bg-primary-50 text-primary-600' }, { label: 'Your Level', value: `Level ${stats?.level ?? 1}`, caption: 'Keep referring to reach next level.', icon: Crown, tone: 'bg-warning-50 text-warning-600', extra: stats?.referralsToNextLevel > 0 ? `${stats.referralsToNextLevel} more referrals to reach Level ${(stats.level ?? 1) + 1}` : '' }, { label: 'Team Members', value: stats?.teamMembers ?? 0, caption: 'Total team members in your network', icon: Network, tone: 'bg-success-50 text-success-600' }]
+  return <div className="grid grid-cols-3 gap-2.5 sm:gap-3">{cards.map((card) => <div key={card.label} className="min-w-0 rounded-2xl border border-neutral-100 bg-white p-3 shadow-[0_4px_18px_rgba(0,87,255,0.06)] sm:p-4"><span className={`grid h-10 w-10 place-items-center rounded-full ${card.tone}`}><card.icon size={20} /></span><p className="mt-2 text-[11px] font-semibold leading-tight text-neutral-500 sm:text-xs">{card.label}</p><p className="mt-1 truncate font-heading text-lg font-bold text-primary-900 sm:text-2xl">{card.value}</p><p className="mt-1 text-[10px] leading-tight text-neutral-500 sm:text-xs">{card.caption}</p>{card.extra && <p className="mt-2 text-[9px] font-semibold leading-tight text-primary-600 sm:text-[10px]">{card.extra}</p>}</div>)}</div>
+}

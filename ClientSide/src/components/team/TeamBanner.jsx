@@ -1,0 +1,7 @@
+function TeamIllustration() {
+  return <svg viewBox="0 0 205 145" className="absolute -bottom-2 right-1 h-32 w-44 sm:right-8 sm:h-36 sm:w-48" aria-hidden="true"><circle cx="104" cy="42" r="28" fill="white" fillOpacity=".9" /><path d="M54 128c3-35 23-56 50-56s47 21 50 56H54Z" fill="var(--color-primary-800)" /><circle cx="49" cy="65" r="20" fill="white" fillOpacity=".9" /><path d="M13 127c2-26 16-42 36-42s34 16 36 42H13Z" fill="white" fillOpacity=".85" /><circle cx="159" cy="65" r="20" fill="white" fillOpacity=".9" /><path d="M123 127c2-26 16-42 36-42s34 16 36 42h-72Z" fill="white" fillOpacity=".85" /><circle cx="176" cy="110" r="26" fill="var(--color-primary-700)" stroke="white" strokeWidth="3" /><path d="M176 99v22M165 110h22" stroke="white" strokeWidth="4" strokeLinecap="round" /><circle cx="176" cy="97" r="6" fill="white" /><path d="M165 119c1-7 5-11 11-11s10 4 11 11" fill="none" stroke="white" strokeWidth="3" strokeLinecap="round" /></svg>
+}
+
+export default function TeamBanner() {
+  return <section className="relative overflow-hidden rounded-3xl bg-primary-gradient px-5 py-6 text-white shadow-[0_10px_30px_rgba(0,87,255,0.22)] sm:px-8 sm:py-7"><div className="relative z-10 max-w-[480px]"><h1 className="font-heading text-2xl font-bold leading-tight sm:text-3xl">My Team</h1><p className="mt-2 max-w-[330px] text-sm leading-relaxed text-white/90 sm:text-base">View your team members and grow together.</p></div><TeamIllustration /></section>
+}

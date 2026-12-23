@@ -1,0 +1,2 @@
+.support-field { width: 100%; border: 1px solid var(--color-neutral-200); border-radius: 0.75rem; background: white; padding: 0.7rem 0.8rem; font-size: 0.875rem; color: var(--color-neutral-800); outline: none; }
+.support-field:focus { border-color: var(--color-primary-500); box-shadow: 0 0 0 3px var(--color-primary-100); }
